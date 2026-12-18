@@ -1,0 +1,24 @@
+<?php
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ *
+ * Hyvä version of Mage2Expert_SearchNoResultsSuggestions::result/suggestions.phtml.
+ * Rendered inside the "Your search returned no results." notice, so it is a plain line here.
+ *
+ * @var \Mage2Expert\SearchNoResultsSuggestions\Block\Result\Suggestions $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+
+$suggestedTerms = $block->getSuggestedTerms();
+?>
+<?php if ($suggestedTerms): ?>
+    <p class="mage2expert-search-suggestions mt-2 text-base">
+        <?= $escaper->escapeHtml(__('Did you mean:')) ?>
+        <?php $last = array_key_last($suggestedTerms); ?>
+        <?php foreach ($suggestedTerms as $key => $term): ?>
+            <a class="font-semibold underline hover:no-underline"
+               href="<?= $escaper->escapeUrl($block->getSuggestionUrl($term)) ?>"><?=
+                $escaper->escapeHtml($term) ?></a><?= $key !== $last ? ',' : '?' ?>
+        <?php endforeach; ?>
+    </p>
+<?php endif; ?>

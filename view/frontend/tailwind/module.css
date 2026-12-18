@@ -1,0 +1,4 @@
+/* Mage2Expert No Results Suggestions - Hyvä styles (layout uses Tailwind utility classes in the templates). */
+.mage2expert-search-suggestions a {
+  color: inherit;
+}
